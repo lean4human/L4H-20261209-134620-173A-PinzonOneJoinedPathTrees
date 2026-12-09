@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph fails the tree premise. A one-vertex tree satisfies the premise and stays within the classification.",
+      "clause": "finite-tree",
+      "conclusion": "Each such tree is subject to the equivalence on its own vertex set, so relabeling a tree transports both sides.",
+      "definitions": "SimpleGraph gives symmetric, loopless adjacency. IsTree supplies connectedness and acyclicity, with nonemptiness from connectedness.",
+      "dependencies": "The domain uses the Mathlib SimpleGraph, IsTree and Finite types imported by the frozen target.",
+      "hypotheses": "The finite vertex type and the tree assumption are in force before the two conventions and before either witness is chosen.",
+      "nonvacuity": "A single vertex and a two-vertex edge are finite simple trees, providing instances of the outer hypothesis.",
+      "quantifiers": "The outer binder ranges over every vertex type with a Finite instance and every simple graph on that type.",
+      "scope_and_credit": "The domain is the finite tree setting of the classification question in Pinzon et al., arXiv:2611.34794v1, §6, p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m = 1 setting allows singleton blocks. The false Boolean setting includes a presentation consisting of just one eligible block.",
+      "clause": "conventions",
+      "conclusion": "The same biconditional is asserted in all four combinations, with existential witnesses selected for the given tree and convention.",
+      "definitions": "The natural number m is the minimum vertex count of every block. The Boolean records whether at least one interblock edge is required.",
+      "dependencies": "The two conventions are encoded by ordinary Lean naturals, a disjunction of equalities, and a Boolean binder.",
+      "hypotheses": "The antecedent m = 1 ∨ m = 2 limits the orders under consideration. Either Boolean value is valid with each order.",
+      "nonvacuity": "A path on four vertices split at its middle edge witnesses the actual-join case for both minima and hence satisfies the permissive cases as well.",
+      "quantifiers": "The statements for both admissible values of m are universally quantified over both Boolean values of requireJoin.",
+      "scope_and_credit": "Section 1 describes joining two or more paths and §3 uses P₁. The four combinations make the boundary conventions explicit in the TrureTuring classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the fiber is a singleton and the path coordinate and both extremal labels identify its sole vertex. At k = 0 there is one fiber.",
+      "clause": "path-blocks",
+      "conclusion": "Each fiber is an induced path. The existential label bijection allows labels 1 and the largest label at any vertices consistent with bijectivity.",
+      "definitions": "Fibers of the total map partition V. The path bijection enumerates the induced path by consecutive coordinates. The independent label bijection puts the paper’s labels in arbitrary order.",
+      "dependencies": "Fin, the fiber subtype and Equiv give the partition and coordinate data. SimpleGraph.Adj supplies the induced adjacency test.",
+      "hypotheses": "Each block receives length i + 1 vertices, with the separate minimum-order clause requiring m ≤ length i + 1.",
+      "nonvacuity": "On a four-vertex path the two adjacent vertex pairs give a partition into two induced blocks of order two.",
+      "quantifiers": "The left side chooses k, a total block map, a length for each of the k + 1 indices, and both bijections for every index. The adjacency test applies to every pair of path coordinates.",
+      "scope_and_credit": "Pinzon et al. define arbitrary path relabelings in §1, p. 1. TrureTuring packages the same block data using induced graph isomorphisms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a single block there are no pairs in distinct fibers. A singleton internal block can use its only vertex for both joins.",
+      "clause": "cross-edges",
+      "conclusion": "Every consecutive block pair has precisely the designated edge, and every cross edge has those endpoints in consecutive blocks.",
+      "definitions": "Fin.last represents the largest paper label and zero represents label 1. The two disjuncts account for the two orders of an undirected edge.",
+      "dependencies": "Adjacency is symmetric in SimpleGraph. The two disjuncts enforce the same edge in both argument orders.",
+      "hypotheses": "The block-index inequalities select consecutive blocks, and the label bijections pick one designated vertex in each of those blocks.",
+      "nonvacuity": "A path on four vertices split into two pairs realizes this clause by labeling the endpoints of the middle edge as the earlier block’s largest label and the later block’s label 1.",
+      "quantifiers": "The adjacency biconditional ranges over every ordered pair of vertices lying in different fibers.",
+      "scope_and_credit": "The direction of attachment is from the largest label of G to label 1 of H in §1, p. 2. Its label offset gives consecutive block intervals under iteration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty cut the path can be a zero-length walk at a vertex of the nonempty tree. A nonempty cut contains at least one graph edge.",
+      "clause": "spine-cut",
+      "conclusion": "The cut is given by a subset of one simple path, so its incidence at any vertex is at most two.",
+      "definitions": "Sym2 V represents unordered pairs. The IsPath predicate ensures that the witnessing walk is a simple path, and its edge list contains graph edges.",
+      "dependencies": "The imported walk, path, edge-list and set membership definitions encode the path and its edge containment.",
+      "hypotheses": "Every edge chosen in C must be on the same path in G. The definition permits omitting edges of that path.",
+      "nonvacuity": "The middle edge of a four-vertex path is witnessed by the one-edge path between its endpoints.",
+      "quantifiers": "The right side chooses one set C and two endpoints and a single walk witnessing containment of every member of C.",
+      "scope_and_credit": "The simple-path certificate is the criterion supplied by TrureTuring for the classification asked in §6 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a vertex outside the selected edges, the intersection is empty and the residual degree equals the original degree.",
+      "clause": "degree-counts",
+      "conclusion": "The formula d − c measures the degree after removing the incident cut edges. Since c ≤ d, natural subtraction agrees with ordinary subtraction here.",
+      "definitions": "The neighbor-set cardinality is the original degree. The intersection with the incidence set counts cut edges touching the vertex.",
+      "dependencies": "The formula uses neighborSet, incidenceSet and finite set ncard. The upstream vertex condition uses these same degree and cut incidence counts.",
+      "hypotheses": "Finiteness and simplicity give finite neighbor and incidence sets, with each incident edge corresponding to exactly one neighbor.",
+      "nonvacuity": "At either endpoint of the middle edge of a four-vertex path, the original degree is two, the cut count is one, and the residual degree is one.",
+      "quantifiers": "The two counts are computed for every vertex x of the same graph and against the same chosen cut C.",
+      "scope_and_credit": "These two counts articulate the TrureTuring recognition criterion recorded in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton path block may carry both the incoming and outgoing joins at its only vertex. The one-vertex zero-join tree has residual degree zero.",
+      "clause": "minimum-one",
+      "conclusion": "If two cut edges touch a vertex, then its original degree is two. Vertices with other cut incidences still satisfy the residual upper bound.",
+      "definitions": "The counts refer to original degree and cut incidence. Two cut edges at the same vertex leave residual degree zero exactly when its original degree is two.",
+      "dependencies": "The test is a natural-number inequality and implications over the finite counts defined by the frozen target.",
+      "hypotheses": "This branch assumes m = 1 and the single-path condition. Hence cut incidence is at most two, and each counted cut edge contributes to the original degree.",
+      "nonvacuity": "A path on three vertices cut at both edges has cut incidence two and original degree two at its middle vertex and leaves three singleton paths.",
+      "quantifiers": "The universal vertex test imposes an upper residual degree of two everywhere and the double-incidence restriction at every vertex when m equals one.",
+      "scope_and_credit": "The singleton-block convention is motivated by the use of P₁ in §3. This degree test belongs to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton fails the positive residual degree test. A two-vertex path with the empty cut meets both residual bounds when zero joins are allowed.",
+      "clause": "minimum-two",
+      "conclusion": "At every vertex c ≤ 1 and 1 ≤ d − c ≤ 2, giving exactly the three inequalities in the frozen manuscript.",
+      "definitions": "An incidence count of at most one rules out coincident incoming and outgoing joins. A positive residual degree excludes an isolated residual vertex.",
+      "dependencies": "The lower bound, upper bound and incidence restriction use finite cardinalities and the ordinary order on natural numbers.",
+      "hypotheses": "This branch assumes m = 2. The common first conjunct supplies the residual upper bound and the m = 2 clause supplies the two additional tests.",
+      "nonvacuity": "Cutting the middle edge of a path on four vertices produces two order-two blocks. Each vertex has residual degree one and at most one cut incidence.",
+      "quantifiers": "For m = 2 the universal vertex condition activates both the upper cut incidence and the positive lower residual degree at every vertex.",
+      "scope_and_credit": "This is the minimum-order-two variant of the TrureTuring criterion. The paper’s treatment of small orders motivates recording the minimum explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 a single path of adequate order is allowed when requireJoin is false. With C empty the residual tests are ordinary degree tests on G.",
+      "clause": "join-required",
+      "conclusion": "The two sides implement the same actual-join convention while preserving the per-block minimum order requirement in both Boolean cases.",
+      "definitions": "The k + 1 blocks have k adjacent pairs and thus k joins. C.Nonempty asserts the existence of a selected edge.",
+      "dependencies": "The endpoint rule gives exactly one edge per consecutive block pair, and the certificate uses the natural order and Set.Nonempty.",
+      "hypotheses": "With requireJoin true the corresponding implication imposes a positive join count or a nonempty cut. With requireJoin false either witness may be empty of joins.",
+      "nonvacuity": "Two adjacent order-two blocks along a four-vertex path yield one actual join and a corresponding one-edge cut.",
+      "quantifiers": "The same Boolean is fixed on both sides. Each existential witness must satisfy its own positivity implication for that Boolean.",
+      "scope_and_credit": "Section 1 explicitly joins two or more paths. The TrureTuring theorem additionally covers the one-block closure as the other Boolean setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-cut and singleton cases remain governed by the join flag and the minimum order. They are included in the same biconditional.",
+      "clause": "classification",
+      "conclusion": "The forward direction certifies a presentation by a cut. The reverse direction recognizes exactly the trees admitting a presentation from a qualifying cut.",
+      "definitions": "One side is the existence of an ordered labeled-path presentation. The other side is the existence of a cut on one simple path with the stated incidence tests.",
+      "dependencies": "The frozen target imports Mathlib for the predicates. The later fixed TrureTuring declaration proves the equivalence under the same assumptions.",
+      "hypotheses": "The tree and convention assumptions govern both directions, and both predicates are expressed on the same input graph.",
+      "nonvacuity": "A four-vertex path can satisfy both sides. A star whose center has degree five cannot meet the cut test because at most two cut edges can touch its center.",
+      "quantifiers": "The biconditional follows the binders for every finite simple tree, both minimum orders, and both choices about requiring a join.",
+      "scope_and_credit": "The two consecutive questions on p. 9 ask for one classification and credit all five paper authors. The specific cut criterion and its proof are credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e536446ff17e3bcc3788abedb99ff96731f507bad0f882ee50261bc4237c8a88",
+  "repository": "lean4human/L4H-20261209-134620-173A-PinzonOneJoinedPathTrees",
+  "reviewer_operation": "site-review-B23XOzX1PGuvR6tS54JA-k9ylbAaF9MElv2SkFF5vz8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 9 questions ask which trees arise and request a classification of the same class. The frozen statement and target retain arbitrary labels, the ordered attachment of the largest label to label 1, all interblock restrictions, and the finite nonempty tree domain. They quantify over both minimum orders and both actual-join conventions, and express the full answer by the same simple-path cut, nonemptiness requirement, and vertex bounds in both directions. The authors receive credit for the question, with the classification criterion and proof attributed to the fixed TrureTuring declaration. Section 6 also identifies higher joins and tree blocks as independent directions.",
+  "source_digest": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0",
+  "target_id": "proposition"
+}

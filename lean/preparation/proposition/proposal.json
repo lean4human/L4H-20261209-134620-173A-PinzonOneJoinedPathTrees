@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite nonempty simple tree.",
+      "id": "finite-tree",
+      "lean_fragment": "∀ {V : Type*} [Finite V] (G : SimpleGraph V), G.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equivalence is to hold for both minimum block orders and both conventions on requiring a join.",
+      "id": "conventions",
+      "lean_fragment": "∀ m : ℕ, m = 1 ∨ m = 2 → ∀ requireJoin : Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A presentation partitions its vertices into an ordered chain of $k+1$ induced paths for some $k\\ge 0$. Each block has order at least $m$ and an arbitrary bijection from its vertices to the consecutive labels starting at $1$.",
+      "id": "path-blocks",
+      "lean_fragment": "∃ k : ℕ,\n          ∃ block : V → Fin (k + 1),\n            ∃ length : Fin (k + 1) → ℕ,\n              ∃ path : ∀ i, Fin (length i + 1) ≃ {x // block x = i},\n                ∃ label : ∀ i, Fin (length i + 1) ≃ {x // block x = i},\n                  (∀ i a b, G.Adj (path i a).val (path i b).val ↔\n                    a.val + 1 = b.val ∨ b.val + 1 = a.val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Between consecutive blocks there is exactly one edge, from the largest label of the earlier block to label $1$ of the next. These are all the interblock edges.",
+      "id": "cross-edges",
+      "lean_fragment": "(∀ x y, block x ≠ block y →\n                    (G.Adj x y ↔\n                      ((block x).val + 1 = (block y).val ∧\n                        x = (label (block x) (Fin.last (length (block x)))).val ∧\n                        y = (label (block y) 0).val) ∨\n                      ((block y).val + 1 = (block x).val ∧\n                        y = (label (block y) (Fin.last (length (block y)))).val ∧\n                        x = (label (block x) 0).val))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that such a presentation of $G$ exists if and only if there is a simple path in $G$ and a subset $C$ of its edges with the following properties.",
+      "id": "spine-cut",
+      "lean_fragment": "∃ C : Set (Sym2 V),\n          (∃ a b, ∃ p : G.Walk a b, p.IsPath ∧ C ⊆ {e | e ∈ p.edges}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d(v)$ for the degree in $G$ and $c(v)$ for the number of edges of $C$ incident to $v$.",
+      "id": "degree-counts",
+      "lean_fragment": "let d := (G.neighborSet x).ncard\n            let c := (C ∩ G.incidenceSet x).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For minimum block order $m=1$, require $d(v)-c(v)\\le 2$ for every $v$, with $c(v)=2$ allowed only when $d(v)=2$.",
+      "id": "minimum-one",
+      "lean_fragment": "d - c ≤ 2 ∧ (m = 1 → c = 2 → d = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For minimum block order $m=2$, require $c(v)\\le 1$ and $1\\le d(v)-c(v)\\le 2$ for every $v$.",
+      "id": "minimum-two",
+      "lean_fragment": "d - c ≤ 2 ∧ (m = 1 → c = 2 → d = 2) ∧ (m = 2 → c ≤ 1 ∧ 1 ≤ d - c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If a join is required, also require $C\\ne\\varnothing$. If a single block is allowed, $C$ may be empty.",
+      "id": "join-required",
+      "lean_fragment": "(requireJoin = true → 0 < k) ∧\n                  ∀ i, m ≤ length i + 1\n      let spineCut : Prop :=\n        ∃ C : Set (Sym2 V),\n          (∃ a b, ∃ p : G.Walk a b, p.IsPath ∧ C ⊆ {e | e ∈ p.edges}) ∧\n          (requireJoin = true → C.Nonempty) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a classification, up to graph isomorphism, of the finite trees that can be formed by 1-joining paths.",
+      "id": "classification",
+      "lean_fragment": "oneJoined ↔ spineCut",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c8c7b1342e4040f30f75d9cd92bdac9b366e56e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition characterizes the existence of a labeled-path chain by a cut on one simple path and local incidence and residual degree bounds, for each of two minimum block orders and each join convention.",
+      "credit": "Daniel Pinzon, Daniel Pragel, Joshua Roberts, Zack Marshall, and Olivia Strain ask for the classification in arXiv:2611.34794v1, §6, p. 9. TrureTuring supplies the spine-cut criterion and proves the classification at the fixed revision.",
+      "motivation": "The paper studies determinants of chains of 1-joined labeled paths and asks which finite trees arise from those chains. Recognizing the resulting unlabeled graph class answers its question in §6.",
+      "statement": "Give a classification, up to graph isomorphism, of the finite trees that can be formed by 1-joining paths. Prove that such a presentation of $G$ exists if and only if there is a simple path in $G$ and a subset $C$ of its edges with the following properties. Write $d(v)$ for the degree in $G$ and $c(v)$ for the number of edges of $C$ incident to $v$.\n\n- For minimum block order $m=1$, require $d(v)-c(v)\\le 2$ for every $v$, with $c(v)=2$ allowed only when $d(v)=2$.\n- For minimum block order $m=2$, require $c(v)\\le 1$ and $1\\le d(v)-c(v)\\le 2$ for every $v$.\n\nIf a join is required, also require $C\\ne\\varnothing$. If a single block is allowed, $C$ may be empty. The equivalence is to hold for both minimum block orders and both conventions on requiring a join.",
+      "title": "Pinzon et al.’s classification question for trees formed by 1-joining paths"
+    },
+    "zh": {
+      "contribution": "冻结命题把路径链的存在性刻画为一条简单路径上满足局部关联数及剩余度约束的割边集，覆盖两种最小块阶与两种连接约定。",
+      "credit": "Daniel Pinzon、Daniel Pragel、Joshua Roberts、Zack Marshall 和 Olivia Strain 在 arXiv:2611.34794v1 第 6 节第 9 页提出分类问题。TrureTuring 在固定提交中给出简单路径割边判据及其双向证明。",
+      "motivation": "论文研究标号路径经 1-连接所得图的邻接矩阵行列式，并在第 6 节提出识别由这些路径链得到的有限树。",
+      "statement": "在图同构意义下，分类由路径经 1-连接得到的有限树。证明树 $G$ 具有这样的表示，当且仅当 $G$ 中存在一条简单路径及其边集的一个子集 $C$，满足下列条件。记 $d(v)$ 为 $v$ 在 $G$ 中的度，$c(v)$ 为 $C$ 中与 $v$ 关联的边数。\n\n- 当块的最小阶为 $m=1$ 时，每个顶点 $v$ 都满足 $d(v)-c(v)\\le 2$，且只有 $d(v)=2$ 时才允许 $c(v)=2$。\n- 当块的最小阶为 $m=2$ 时，每个顶点 $v$ 都满足 $c(v)\\le 1$ 和 $1\\le d(v)-c(v)\\le 2$。\n\n若要求至少进行一次连接，还须满足 $C\\ne\\varnothing$。若允许只有一个块，则 $C$ 可以为空。两种最小块阶与是否要求连接的两种取法均须满足上述等价。",
+      "title": "Pinzon 等人关于路径 1-连接所得树的分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134620-173A-PinzonOneJoinedPathTrees",
+  "review_scope": {
+    "boundary_cases": "A single block is allowed when the Boolean is false and still obeys the minimum order. A singleton tree satisfies the order-one zero-join case. The order-two residual lower bound excludes singleton blocks.",
+    "correspondence": {
+      "conclusion": "Under each convention a labeled path-chain presentation exists exactly when a simple path contains a set of edges satisfying all the given vertex conditions and the required nonemptiness.",
+      "correspondence": "The two equivalent predicates describe the paper’s class via its label-dependent join rule and the later TrureTuring recognition criterion. Both predicates transport along graph isomorphisms.",
+      "definitions": "The vertex fibers are induced paths with independent label bijections. Consecutive fibers have the one designated join. The cut uses graph edges on one simple path and counts its incidence at each vertex.",
+      "hypotheses": "A finite nonempty simple tree is the input. The minimum block order is either one or two, with an independent Boolean determining whether a join is required.",
+      "reviewer": "site-review-B23XOzX1PGuvR6tS54JA-k9ylbAaF9MElv2SkFF5vz8",
+      "scope": "The proposition covers the classification question for 1-joining paths. Higher joins and allowing tree blocks are separate research directions in §6. The classification criterion and the four conventions are explicit in the fixed TrureTuring result.",
+      "source_statement": "Section 6, p. 9, asks “Which trees can be formed by one-joining paths? Can we classify those trees?” Section 1, pp. 1–2, gives arbitrary relabelings and the largest-label-to-label-1 join."
+    },
+    "dependencies": "The target imports Mathlib and defines the proposition by its graph, walk, finite-cardinality and arithmetic predicates. The proof submission imports the fixed TrureTuring classification theorem.",
+    "domains": "The vertex type is finite, SimpleGraph enforces simplicity, and IsTree includes connectedness and acyclicity. Block indices and sizes are finite, and cut edges use unordered vertex pairs.",
+    "nonvacuity": "For either minimum order, a four-vertex path with its middle edge as the cut admits two adjacent blocks of order two. A degree-five star fails the residual upper bound at its center under every convention.",
+    "preparer": "site-publication-3c8c7b1342e4040f30f75d9cd92bdac9b366e56e",
+    "reviewer": "site-review-B23XOzX1PGuvR6tS54JA-k9ylbAaF9MElv2SkFF5vz8",
+    "source_sha256": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0",
+    "target_digest": "db9b7770d8c27de07fc747773e48f839705cfd9528a33b63d69df8e220bbef97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Pinzon",
+      "Daniel Pragel",
+      "Joshua Roberts",
+      "Zack Marshall",
+      "Olivia Strain"
+    ],
+    "locator": "§6, p. 9, “Which trees can be formed by one-joining paths? Can we classify those trees?” The attachment rule is in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Pinzon, Pragel, Roberts, Marshall, and Strain ask for the classification in §6. The cited TrureTuring theorem proves the spine-cut equivalence for both minimum block orders and for either choice of requiring an actual join.",
+    "revision": "3c8c7b1342e4040f30f75d9cd92bdac9b366e56e",
+    "sha256": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0"
+  },
+  "source_digest": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0",
+  "sources": {
+    "README.md": {
+      "sha256": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type*} [Finite V] (G : SimpleGraph V), G.IsTree →\n    ∀ m : ℕ, m = 1 ∨ m = 2 → ∀ requireJoin : Bool,\n      let oneJoined : Prop :=\n        ∃ k : ℕ,\n          ∃ block : V → Fin (k + 1),\n            ∃ length : Fin (k + 1) → ℕ,\n              ∃ path : ∀ i, Fin (length i + 1) ≃ {x // block x = i},\n                ∃ label : ∀ i, Fin (length i + 1) ≃ {x // block x = i},\n                  (∀ i a b, G.Adj (path i a).val (path i b).val ↔\n                    a.val + 1 = b.val ∨ b.val + 1 = a.val) ∧\n                  (∀ x y, block x ≠ block y →\n                    (G.Adj x y ↔\n                      ((block x).val + 1 = (block y).val ∧\n                        x = (label (block x) (Fin.last (length (block x)))).val ∧\n                        y = (label (block y) 0).val) ∨\n                      ((block y).val + 1 = (block x).val ∧\n                        y = (label (block y) (Fin.last (length (block y)))).val ∧\n                        x = (label (block x) 0).val))) ∧\n                  (requireJoin = true → 0 < k) ∧\n                  ∀ i, m ≤ length i + 1\n      let spineCut : Prop :=\n        ∃ C : Set (Sym2 V),\n          (∃ a b, ∃ p : G.Walk a b, p.IsPath ∧ C ⊆ {e | e ∈ p.edges}) ∧\n          (requireJoin = true → C.Nonempty) ∧\n          ∀ x,\n            let d := (G.neighborSet x).ncard\n            let c := (C ∩ G.incidenceSet x).ncard\n            d - c ≤ 2 ∧ (m = 1 → c = 2 → d = 2) ∧ (m = 2 → c ≤ 1 ∧ 1 ≤ d - c)\n      oneJoined ↔ spineCut\n",
+    "state": "preparing",
+    "target_digest": "db9b7770d8c27de07fc747773e48f839705cfd9528a33b63d69df8e220bbef97"
+  },
+  "target_id": "proposition"
+}
