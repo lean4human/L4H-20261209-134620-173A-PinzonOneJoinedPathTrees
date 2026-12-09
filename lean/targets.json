@@ -24,6 +24,30 @@
           "value": "该判据把识别问题化为枚举简单路径的边子集并检查局部度数不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "A single block is allowed when the Boolean is false and still obeys the minimum order. A singleton tree satisfies the order-one zero-join case. The order-two residual lower bound excludes singleton blocks.",
+        "correspondence": {
+          "conclusion": "Under each convention a labeled path-chain presentation exists exactly when a simple path contains a set of edges satisfying all the given vertex conditions and the required nonemptiness.",
+          "correspondence": "The two equivalent predicates describe the paper’s class via its label-dependent join rule and the later TrureTuring recognition criterion. Both predicates transport along graph isomorphisms.",
+          "definitions": "The vertex fibers are induced paths with independent label bijections. Consecutive fibers have the one designated join. The cut uses graph edges on one simple path and counts its incidence at each vertex.",
+          "hypotheses": "A finite nonempty simple tree is the input. The minimum block order is either one or two, with an independent Boolean determining whether a join is required.",
+          "reviewer": "site-review-B23XOzX1PGuvR6tS54JA-k9ylbAaF9MElv2SkFF5vz8",
+          "scope": "The proposition covers the classification question for 1-joining paths. Higher joins and allowing tree blocks are separate research directions in §6. The classification criterion and the four conventions are explicit in the fixed TrureTuring result.",
+          "source_statement": "Section 6, p. 9, asks “Which trees can be formed by one-joining paths? Can we classify those trees?” Section 1, pp. 1–2, gives arbitrary relabelings and the largest-label-to-label-1 join."
+        },
+        "dependencies": "The target imports Mathlib and defines the proposition by its graph, walk, finite-cardinality and arithmetic predicates. The proof submission imports the fixed TrureTuring classification theorem.",
+        "domains": "The vertex type is finite, SimpleGraph enforces simplicity, and IsTree includes connectedness and acyclicity. Block indices and sizes are finite, and cut edges use unordered vertex pairs.",
+        "evidence": {
+          "audit_sha256": "0405763d9f9da328ac98d7aaa0aaa17a3c46c0a9b40234613f805274932d3291",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e536446ff17e3bcc3788abedb99ff96731f507bad0f882ee50261bc4237c8a88"
+        },
+        "nonvacuity": "For either minimum order, a four-vertex path with its middle edge as the cut admits two adjacent blocks of order two. A degree-five star fails the residual upper bound at its center under every convention.",
+        "preparer": "site-publication-3c8c7b1342e4040f30f75d9cd92bdac9b366e56e",
+        "reviewer": "site-review-B23XOzX1PGuvR6tS54JA-k9ylbAaF9MElv2SkFF5vz8",
+        "source_sha256": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0",
+        "target_digest": "db9b7770d8c27de07fc747773e48f839705cfd9528a33b63d69df8e220bbef97"
+      },
       "source": {
         "authors": [
           "Daniel Pinzon",
@@ -38,7 +62,7 @@
         "revision": "3c8c7b1342e4040f30f75d9cd92bdac9b366e56e",
         "sha256": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db9b7770d8c27de07fc747773e48f839705cfd9528a33b63d69df8e220bbef97"
     }
   }
