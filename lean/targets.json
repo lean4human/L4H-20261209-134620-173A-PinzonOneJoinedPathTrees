@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134620-173A-PinzonOneJoinedPathTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a classification, up to graph isomorphism, of the finite trees that can be formed by 1-joining paths. Prove that such a presentation of $G$ exists if and only if there is a simple path in $G$ and a subset $C$ of its edges with the following properties. Write $d(v)$ for the degree in $G$ and $c(v)$ for the number of edges of $C$ incident to $v$.\n\n- For minimum block order $m=1$, require $d(v)-c(v)\\le 2$ for every $v$, with $c(v)=2$ allowed only when $d(v)=2$.\n- For minimum block order $m=2$, require $c(v)\\le 1$ and $1\\le d(v)-c(v)\\le 2$ for every $v$.\n\nIf a join is required, also require $C\\ne\\varnothing$. If a single block is allowed, $C$ may be empty. The equivalence is to hold for both minimum block orders and both conventions on requiring a join.",
+          "title": "Pinzon et al.’s classification question for trees formed by 1-joining paths",
+          "value": "The criterion reduces recognition to checking edge subsets of simple paths against local degree inequalities."
+        },
+        "zh": {
+          "statement": "在图同构意义下，分类由路径经 1-连接得到的有限树。证明树 $G$ 具有这样的表示，当且仅当 $G$ 中存在一条简单路径及其边集的一个子集 $C$，满足下列条件。记 $d(v)$ 为 $v$ 在 $G$ 中的度，$c(v)$ 为 $C$ 中与 $v$ 关联的边数。\n\n- 当块的最小阶为 $m=1$ 时，每个顶点 $v$ 都满足 $d(v)-c(v)\\le 2$，且只有 $d(v)=2$ 时才允许 $c(v)=2$。\n- 当块的最小阶为 $m=2$ 时，每个顶点 $v$ 都满足 $c(v)\\le 1$ 和 $1\\le d(v)-c(v)\\le 2$。\n\n若要求至少进行一次连接，还须满足 $C\\ne\\varnothing$。若允许只有一个块，则 $C$ 可以为空。两种最小块阶与是否要求连接的两种取法均须满足上述等价。",
+          "title": "Pinzon 等人关于路径 1-连接所得树的分类问题",
+          "value": "该判据把识别问题化为枚举简单路径的边子集并检查局部度数不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Pinzon",
+          "Daniel Pragel",
+          "Joshua Roberts",
+          "Zack Marshall",
+          "Olivia Strain"
+        ],
+        "locator": "§6, p. 9, “Which trees can be formed by one-joining paths? Can we classify those trees?” The attachment rule is in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Pinzon, Pragel, Roberts, Marshall, and Strain ask for the classification in §6. The cited TrureTuring theorem proves the spine-cut equivalence for both minimum block orders and for either choice of requiring an actual join.",
+        "revision": "3c8c7b1342e4040f30f75d9cd92bdac9b366e56e",
+        "sha256": "fb42ad070471938ecd125af9d7467cc81ce6a312e9b9818cc2fdb827bc0d43f0"
+      },
+      "state": "preparing",
+      "target_digest": "db9b7770d8c27de07fc747773e48f839705cfd9528a33b63d69df8e220bbef97"
+    }
+  }
 }
